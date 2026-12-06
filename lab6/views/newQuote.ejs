@@ -11,7 +11,12 @@
                 <textarea name="quote" rows="4" cols="50"></textarea>
                 <br>
                 Category:
-                <input type="text" name="category">
+                <select name="category">
+                    <option value="">Select Category</option>
+                    <% for (let i = 0; i < categories.length; i++) { %>
+                        <option value="<%=categories[i].category%>"><%=categories[i].category%></option>
+                    <% } %>
+                </select>
                 <br>
                 Author:
                 <select name="authorId">
