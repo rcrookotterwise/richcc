@@ -1,49 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
     <%- include('partials/header') %>
-    <body>
+        <main>
 
-        <h1>Adding a new Author</h1>
+            <h1>Adding a new Author</h1>
 
 
-        <form method="POST" action="/author/new">
-            First Name:
-            <input type="text" name="fName"><br>
-            Last Name:
-            <input type="text" name="lName"><br>
-            Date of Birth:
-            <input type="date" name="birthDate">
-            <br>
-            Date of Death:
-            <input type="date" name="deathDate">
-            <br>
-            Sex:
-            <select name="sex">
-                <option value="">Select sex</option>
-                <option value="M">M</option>
-                <option value="F">F</option>
-            </select>
-            <br>
-            Profession:
-            <input type="text" name="profession">
-            <br>
-            Country:
-            <input type="text" name="country">
-            <br>
-            Portrait URL:
-            <input type="url" name="portrait">
-            <br>
-            Biography:
-            <textarea name="biography" rows="4" cols="50"></textarea>
-            <br>
-            <button>Add Author</button>
-        </form>
+            <form method="POST" action="/author/new">
+                First Name:
+                <input type="text" name="fName"><br>
+                Last Name:
+                <input type="text" name="lName"><br>
+                Date of Birth:
+                <input type="date" name="birthDate">
+                <br>
+                Date of Death:
+                <input type="date" name="deathDate">
+                <br>
+                Sex:
+                <select name="sex">
+                    <option value="">Select sex</option>
+                    <option value="M">M</option>
+                    <option value="F">F</option>
+                </select>
+                <br>
+                Profession:
+                <input type="text" name="profession">
+                <br>
+                Country:
+                <input type="text" name="country">
+                <br>
+                Portrait URL:
+                <input type="url" name="portrait">
+                <br>
+                Biography:
+                <textarea name="biography" rows="4" cols="50"></textarea>
+                <br>
+                <button>Add Author</button>
+            </form>
 
-        <% if (typeof message != "undefined"){ %>
-            <h3><%=message%></h3>
-        <% } %>
+            <% if (typeof message != "undefined"){ %>
+                <h3><%=message%></h3>
+            <% } %>
 
-        <%- include('partials/footer') %>
-
+            <%- include('partials/footer') %>
+        </main>
     </body>
 </html>

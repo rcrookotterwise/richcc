@@ -1,16 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
     <%- include('partials/header') %>
-    <body>
-        <h1> Update/Delete Quotes </h1>
-        <% for (i=0; i < quotes.length; i++) { %>
+        <main>
             
-            <a href="/quote/edit?quoteId=<%=quotes[i].quoteId%>">UPDATE</a>
-            <a href="/quote/delete?quoteId=<%=quotes[i].quoteId%>">DELETE</a>
-            <%=quotes[i].authorName%> | <%=quotes[i].category%> | <%=quotes[i].likes%> | <%=quotes[i].quote%> <br>
+            <h1> Update/Delete Quotes </h1>
+            <% for (i=0; i < quotes.length; i++) { %>
+                
+                <a href="/quote/edit?quoteId=<%=quotes[i].quoteId%>">UPDATE</a>
+                <a href="/quote/delete?quoteId=<%=quotes[i].quoteId%>">DELETE</a>
+                <%=quotes[i].authorName%> | <%=quotes[i].category%> | <%=quotes[i].likes%> | <%=quotes[i].quote%> <br>
 
-        <% } %>
+            <% } %>
 
-        <%- include('partials/footer') %>
+            <%- include('partials/footer') %>
+        </main>
     </body>
 </html>
