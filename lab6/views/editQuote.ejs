@@ -12,7 +12,12 @@
                 <textarea name="quote" rows="4" cols="50"><%=quoteInfo.quote%></textarea>
                 <br>
                 Category:
-                <input type="text" name="category" value="<%=quoteInfo.category%>">
+                <select name="category">
+                    <option value="">Select Category</option>
+                    <% for (let i = 0; i < categories.length; i++) { %>
+                        <option value="<%=categories[i].category%>" <% if(categories[i].category == quoteInfo.category) {%>selected<% } %>> <%=categories[i].category%></option>
+                    <% } %>
+                </select>
                 <br>
                 Author:
                 <select name="authorId">

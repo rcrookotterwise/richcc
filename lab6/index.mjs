@@ -120,7 +120,8 @@ app.get("/quotes", async function(req, res) {
 
 app.get("/quote/new", async function(req, res) {
     const authors = await getAuthors();
-    res.render("newQuote", {"authors":authors});
+    const categories = await getCategories();
+    res.render("newQuote", {"authors":authors, "categories":categories});
 });
 
 app.post("/quote/new", async function(req, res) {
@@ -140,7 +141,8 @@ app.get("/quote/edit", async function(req, res) {
     let params = [quoteId];
     const [quotes] = await conn.query(sql, params);
     const authors = await getAuthors();
-    res.render("editQuote", {"quoteInfo":quotes[0], "authors":authors});
+    const categories = await getCategories();
+    res.render("editQuote", {"quoteInfo":quotes[0], "authors":authors, "categories":categories});
 });
 
 app.post("/quote/edit", async function(req, res) {
@@ -186,6 +188,16 @@ async function getAuthors() {
      let sql = `SELECT *
                FROM q_authors
                ORDER BY firstName,lastName`;
+    
+    const [rows] = await conn.query(sql);
+
+    return rows;
+}
+
+async function getCategories() {
+    let sql = `SELECT DISTINCT category
+               FROM q_quotes
+               ORDER BY category`;
     
     const [rows] = await conn.query(sql);
 
