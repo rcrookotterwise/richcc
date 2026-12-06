@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+    <%- include('partials/header') %>
+        <main>
+
+            <h1> Famous Quotes - Admin Section </h1>
+
+            <form action="/author/new" method="GET" style="display:inline;">
+                <button type="submit">Add Authors</button>
+            </form>
+
+            <form action="/quote/new" method="GET" style="display:inline;">
+                <button type="submit">Add Quotes</button>
+            </form>
+
+            <form action="/authors" method="GET" style="display:inline;">
+                <button type="submit">List Authors</button>
+            </form>
+
+            <form action="/quotes" method="GET" style="display:inline;">
+                <button type="submit">List Quotes</button>
+            </form>
+
+            <%- include('partials/footer') %>
+        </main>
+    </body>
+</html>

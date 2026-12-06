@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+    <%- include('partials/header') %>
+        <main>
+
+            <h1>Editing an Author</h1>
+
+
+            <form method="POST" action="/author/edit">
+                <input type="hidden" name="authorId" value="<%=authorInfo.authorId%>">
+                First Name:
+                <input type="text" name="fName" value="<%=authorInfo.firstName%>"><br>
+                Last Name:
+                <input type="text" name="lName" value="<%=authorInfo.lastName%>"><br>
+                Date of Birth:
+                <input type="date" name="birthDate" value="<%=authorInfo.dobISO%>">
+                <br>
+                Date of Death:
+                <input type="date" name="deathDate" value="<%=authorInfo.dodISO%>">
+                <br>
+                Sex:
+                <select name="sex">
+                    <option value="">Select sex</option>
+                    <option value="M" <% if(authorInfo.sex == 'M') {%>selected<% } %>>M</option>
+                    <option value="F" <% if(authorInfo.sex == 'F') {%>selected<% } %>>F</option>
+                </select>
+                <br>
+                Profession:
+                <input type="text" name="profession" value="<%=authorInfo.profession%>">
+                <br>
+                Country:
+                <input type="text" name="country" value="<%=authorInfo.country%>">
+                <br>
+                Portrait URL:
+                <input type="url" name="portrait" value="<%=authorInfo.portrait%>">
+                <br>
+                Biography:
+                <textarea name="biography" rows="4" cols="50"><%=authorInfo.biography%></textarea>
+                <br>
+                <button>Update Author</button>
+            </form>
+
+            <% if (typeof message != "undefined"){ %>
+                <h3><%=message%></h3>
+            <% } %>
+
+            <%- include('partials/footer') %>
+        </main>
+    </body>
+</html>
